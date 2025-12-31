@@ -1,0 +1,161 @@
+# Dataset Configuration
+dataset:
+  path: /path/to/your/dataset  # Root directory of dataset
+  train: images/train           # Relative path to training images
+  val: images/val              # Relative path to validation images
+  test: images/test            # Optional: Relative path to test images
+  
+  # Class names (list all your classes)
+  names:
+    0: person
+    1: bicycle
+    2: car
+    3: motorcycle
+    4: airplane
+    5: bus
+    6: train
+    7: truck
+    8: boat
+    9: traffic_light
+
+# Model Configuration
+model:
+  name: yolov8n.pt  # Options: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  # Custom weights path (if resuming training)
+  # weights: runs/train/exp/weights/last.pt
+
+# Training Hyperparameters
+train:
+  epochs: 100          # Number of training epochs
+  imgsz: 640          # Input image size (pixels)
+  batch: 16           # Batch size (-1 for AutoBatch)
+  device: 0           # CUDA device (0, 0,1,2,3) or 'cpu'
+  workers: 8          # Number of data loading workers
+  
+  # Optimizer settings
+  optimizer: auto     # Optimizer (auto, SGD, Adam, AdamW, NAdam, RAdam, RMSProp)
+  lr0: 0.01          # Initial learning rate
+  lrf: 0.01          # Final learning rate (lr0 * lrf)
+  momentum: 0.937     # SGD momentum/Adam beta1
+  weight_decay: 0.0005  # Optimizer weight decay
+  warmup_epochs: 3.0  # Warmup epochs
+  warmup_momentum: 0.8  # Warmup initial momentum
+  warmup_bias_lr: 0.1  # Warmup initial bias lr
+  
+  # Data augmentation
+  hsv_h: 0.015       # HSV-Hue augmentation
+  hsv_s: 0.7         # HSV-Saturation augmentation
+  hsv_v: 0.4         # HSV-Value augmentation
+  degrees: 0.0       # Rotation augmentation (degrees)
+  translate: 0.1     # Translation augmentation (fraction)
+  scale: 0.5         # Scaling augmentation (gain)
+  shear: 0.0         # Shear augmentation (degrees)
+  perspective: 0.0   # Perspective augmentation (probability)
+  flipud: 0.0        # Flip up-down augmentation (probability)
+  fliplr: 0.5        # Flip left-right augmentation (probability)
+  mosaic: 1.0        # Mosaic augmentation (probability)
+  mixup: 0.0         # Mixup augmentation (probability)
+  copy_paste: 0.0    # Copy-paste augmentation (probability)
+  
+  # Training options
+  patience: 50       # Early stopping patience (epochs)
+  save_period: -1    # Save checkpoint every x epochs (-1 to disable)
+  cache: false       # Cache images for faster training (true/false/ram/disk)
+  
+  # Validation settings
+  val: true          # Validate during training
+  plots: true        # Save plots and images during training
+  
+  # Output settings
+  project: runs/train  # Project directory
+  name: exp           # Experiment name
+  exist_ok: false     # Overwrite existing experiment
+
+# Validation Configuration
+val:
+  split: val         # Dataset split (val/test)
+  save_json: true    # Save results to JSON
+  save_hybrid: false # Save hybrid results (labels + predictions)
+  conf: 0.001        # Confidence threshold
+  iou: 0.6          # IoU threshold for NMS
+  max_det: 300      # Maximum detections per image
+  half: false       # Use FP16 half-precision inference
+  
+# Prediction/Inference Configuration
+predict:
+  source: null       # Source (image/video/directory/URL/stream)
+  conf: 0.25        # Confidence threshold
+  iou: 0.7          # IoU threshold for NMS
+  max_det: 300      # Maximum detections per image
+  half: false       # Use FP16 half-precision
+  device: 0         # CUDA device
+  show: false       # Show results
+  save: true        # Save results
+  save_txt: false   # Save results as .txt
+  save_conf: false  # Save confidence scores
+  save_crop: false  # Save cropped prediction boxes
+  show_labels: true # Show labels
+  show_conf: true   # Show confidence scores
+  vid_stride: 1     # Video frame-rate stride
+  line_width: null  # Line width (auto)
+  visualize: false  # Visualize features
+  augment: false    # Augmented inference
+  agnostic_nms: false  # Class-agnostic NMS
+  classes: null     # Filter by class (list of class IDs)
+  retina_masks: false  # Use high-resolution masks
+  
+  # Output settings
+  project: runs/predict
+  name: exp
+  exist_ok: false
+
+# Export Configuration
+export:
+  format: onnx      # Export format (onnx, torchscript, tflite, coreml, etc.)
+  imgsz: 640       # Input image size
+  keras: false     # Use Keras for TF SavedModel export
+  optimize: false  # TorchScript: optimize for mobile
+  half: false      # FP16 quantization
+  int8: false      # INT8 quantization
+  dynamic: false   # ONNX/TF/TensorRT: dynamic axes
+  simplify: false  # ONNX: simplify model
+  opset: null      # ONNX: opset version (optional)
+  workspace: 4     # TensorRT: workspace size (GB)
+  nms: false       # CoreML: add NMS
+
+# Advanced Settings
+advanced:
+  # Model architecture
+  pretrained: true   # Use pretrained weights
+  
+  # Loss function weights
+  box: 7.5          # Box loss gain
+  cls: 0.5          # Class loss gain
+  dfl: 1.5          # DFL loss gain
+  
+  # Anchor-free detection
+  anchor_t: 4.0     # Anchor-multiple threshold
+  
+  # Other
+  verbose: true     # Verbose output
+  seed: 0           # Random seed (0 for random)
+  deterministic: false  # Deterministic training
+  single_cls: false # Train as single-class dataset
+  rect: false       # Rectangular training
+  cos_lr: false     # Use cosine learning rate scheduler
+  close_mosaic: 10  # Disable mosaic augmentation for last N epochs
+  resume: false     # Resume training from last checkpoint
+  amp: true         # Automatic Mixed Precision training
+  fraction: 1.0     # Dataset fraction to train on
+  profile: false    # Profile ONNX and TensorRT speeds
+  
+  # Multi-GPU settings (if using multiple GPUs)
+  # device: 0,1,2,3  # Multiple GPU devices
+
+# Notes:
+# - Adjust batch size based on your GPU memory
+# - Image size can be 320, 416, 512, 640, 768, 896, 1024, 1280
+# - Larger models (yolov8l, yolov8x) are more accurate but slower
+# - Use patience for early stopping if validation loss plateaus
+# - Enable cache (ram/disk) for faster training on small datasets
+# - Mosaic and mixup augmentations can improve small object detection
