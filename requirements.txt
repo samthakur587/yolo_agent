@@ -1,0 +1,8 @@
+langchain
+langchain-openai
+langchain-community
+ultralytics
+opencv-python
+pillow
+pyyaml
+openai
